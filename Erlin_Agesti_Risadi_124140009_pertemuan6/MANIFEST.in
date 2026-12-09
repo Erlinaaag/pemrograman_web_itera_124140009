@@ -1,0 +1,2 @@
+include *.txt *.ini *.cfg *.md
+recursive-include pyramid_mahasiswa *.ico *.png *.css *.gif *.jpg *.txt *.mako *.js *.html

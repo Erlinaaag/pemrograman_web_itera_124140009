@@ -1,0 +1,385 @@
+{
+  "info": {
+    "name": "Pyramid Mahasiswa & Matakuliah - Erlin Agesti Risadi (124140009)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:6543"
+    }
+  ],
+  "item": [
+    {
+      "name": "Mahasiswa",
+      "item": [
+        {
+          "name": "1. Read All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/mahasiswa",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "mahasiswa"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Read One",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/mahasiswa/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "mahasiswa",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/mahasiswa",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "mahasiswa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nim\": \"67890\",\n  \"nama\": \"Ahmad Fadli\",\n  \"jurusan\": \"Teknik Elektro\",\n  \"tanggal_lahir\": \"2001-11-05\",\n  \"alamat\": \"Jl. Mawar No. 10, Surabaya\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. Validasi 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/mahasiswa",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "mahasiswa"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Mahasiswa Tanpa NIM\",\n  \"jurusan\": \"Informatika\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/mahasiswa/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "mahasiswa",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jurusan\": \"Informatika Medis\",\n  \"alamat\": \"Jl. Dipati Ukur No. 88, Bandung\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. Delete (ganti ID)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/mahasiswa/3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "mahasiswa",
+                "3"
+              ]
+            }
+          }
+        },
+        {
+          "name": "7. Not Found 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/mahasiswa/3",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "mahasiswa",
+                "3"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matakuliah",
+      "item": [
+        {
+          "name": "1. Read All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/matakuliah",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "matakuliah"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Read One",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/matakuliah/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "matakuliah",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3. Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/matakuliah",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "matakuliah"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode_mk\": \"IF3110\",\n  \"nama_mk\": \"Jaringan Komputer\",\n  \"sks\": 3,\n  \"semester\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. Validasi 400 (tanpa kode_mk)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/matakuliah",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "matakuliah"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_mk\": \"Tanpa Kode\",\n  \"sks\": 3,\n  \"semester\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Validasi 400 (sks=0)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/matakuliah",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "matakuliah"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kode_mk\": \"IF9999\",\n  \"nama_mk\": \"Uji SKS Nol\",\n  \"sks\": 0,\n  \"semester\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/matakuliah/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "matakuliah",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sks\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. Delete (ganti ID)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/matakuliah/4",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "matakuliah",
+                "4"
+              ]
+            }
+          }
+        },
+        {
+          "name": "8. Not Found 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/matakuliah/4",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "matakuliah",
+                "4"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
