@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Mahasiswa ITERA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="hero__app">Dashboard Mahasiswa ITERA</p>
+      <blockquote id="quote" class="quote" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span> Memuat kutipan hari ini…
+      </blockquote>
+      <button id="btn-quote" class="btn btn--ghost" type="button">Kutipan lain</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel--tasks" aria-labelledby="t-title">
+      <div class="panel__head">
+        <h2 id="t-title">Jadwal Kuliah & Tugas</h2>
+        <p id="progress-text" class="muted"></p>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+
+      <form id="task-form" class="form" autocomplete="off">
+        <input id="f-title" name="title" type="text" placeholder="Judul, mis. Praktikum Pemrograman Web" required maxlength="100" aria-label="Judul">
+        <select id="f-category" name="category" aria-label="Kategori">
+          <option>Tugas</option>
+          <option>Kuliah</option>
+        </select>
+        <input id="f-due" name="due" type="text" placeholder="Waktu/tenggat, mis. Senin 08.00" maxlength="100" aria-label="Waktu atau tenggat">
+        <button id="btn-save" class="btn" type="submit">Tambah</button>
+        <button id="btn-cancel" class="btn btn--ghost" type="button" hidden>Batal</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter status">
+        <button class="chip is-active" data-filter="all" type="button">Semua</button>
+        <button class="chip" data-filter="active" type="button">Belum selesai</button>
+        <button class="chip" data-filter="done" type="button">Selesai</button>
+      </div>
+
+      <ul id="task-list" class="list" aria-live="polite"></ul>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-labelledby="w-title">
+        <h2 id="w-title">Cuaca Kampus ITERA</h2>
+        <div id="weather" class="weather"><span class="spinner" aria-hidden="true"></span> Memuat cuaca…</div>
+      </section>
+
+      <section class="panel" aria-labelledby="n-title">
+        <h2 id="n-title">Catatan Cepat</h2>
+        <form id="note-form" class="note-form" autocomplete="off">
+          <textarea id="n-text" rows="3" placeholder="Tulis catatan singkat…" required maxlength="300" aria-label="Isi catatan"></textarea>
+          <button class="btn" type="submit">Simpan catatan</button>
+        </form>
+        <ul id="note-list" class="notes"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
